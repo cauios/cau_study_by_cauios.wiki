@@ -30,13 +30,28 @@
 - Comment out func textFieldDidChange & handleTextField AND move the source code of it into func uploadButton_click changing all source code related to photos into that of textFieldDidChange.
 
 [2] Additional Info to fix or implement
-(1) Error checking with a pop up message using PorgressHUD(Lec.18)
+(1) Error checking with a pop up message using ProgressHUD(Lec.18)
 ProgressHUD 쓰임 at implemented funcs on signIn & singUP 
 - bridging-Header.h 통해 obj-C에서 swift로 변환됨
 - ProgressHUD.showSuccess() //report Success
 - ProgressHUD.showError() //report Error
 
-(2) Difference between viewDidLoad and viewWillAppear
+(2) Analysis of ProgressHUD part of the uploadButton_Click
+- imageData를 firebase friendly format 으로 DB에 push 하기 위해서, storageRef on FB에 imageData를 push.
+- storageRef is where we want to store photos
+<Implementation of signUp 참고하기>
+- we put all photo in a folder, under the STORAGE_ROOF_REF
+- each photo has a relative path which we chose to be the corresponding FB user Id
+- this is like directly structure of our computers, we have a root folder with a sub folder containing all profile photos. Each has a name using the current user id.
+<Implement to send photo data to DB>
+- The storage data should be tied up with the user info
+- So, we need to generate some sort of id for each post.
+- It's up to you to choose this relative path, but make sure its name is meaningful
+- Swift는 unique id automatically allocate해주는 기능 내장. NSUUID() 임.
+- NSUUID().uuidString 은 the unique id를 convert into the string format.
+- 지금 우리가 구현 중인 FB method는 requires string input
+
+(3) Difference between viewDidLoad and viewWillAppear
 ViewDidLoad is called when the view is loaded in to memory.
 i.e if you are using storyboard, the app has unarchived the view and loaded it into memory(not yet on screen).
 When the app is ready to load the view on the screen it will call the viewWillAppear method.
@@ -44,3 +59,8 @@ In your case, if you want to execute code before the view appears on screen, you
 
 
 [3] Have to do next
+
+
+[4] conclusion
+- 사진 없이 포스팅 하는 길은 험난하다.. 사진 없애는데 몇 시간 투자했지만 실패...
+- 다른 건 건드리지도 못 함
