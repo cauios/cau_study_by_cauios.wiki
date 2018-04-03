@@ -64,3 +64,21 @@ In your case, if you want to execute code before the view appears on screen, you
 [4] conclusion
 - 사진 없이 포스팅 하는 길은 험난하다.. 사진 없애는데 몇 시간 투자했지만 실패...
 - 다른 건 건드리지도 못 함
+
+
+
+
+<Day 10> 2018.04.03
+
+[1] Today's objectives
+- detail view 완성
+- writingView에서 upload 버튼 누르기 전에 에러체킹하기!
+- 검색 틀 세우기
+
+[2] 개발기록
+(1) Writing view elements 재정비
+- eligibility -> numOfVacan
+- duration -> location
+- location -> time
+- numOfVacan delete
+- contact delete
