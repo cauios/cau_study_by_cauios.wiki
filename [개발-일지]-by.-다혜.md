@@ -108,5 +108,5 @@ ref. Lecture 39 (http://zero2launch.io/courses/74464/lectures/2000707)
 
 [4] Result
 - Created the detail view
-- Connected the detail view with the explore table view cell!
+- Connected the detail view with the title label on the explore table view cell!
 - Need more implementation to load data to the detail view (Next time, should reference Lecture 71 from 3:30)
