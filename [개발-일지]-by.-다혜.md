@@ -82,3 +82,31 @@ In your case, if you want to execute code before the view appears on screen, you
 - location -> time
 - numOfVacan delete
 - contact delete
+
+
+<Day 11> 2018.04.22
+
+[1] Today's objectives
+- detail view 완성
+- writingView에서 upload 버튼 누르기 전에 에러체킹하기!
+- 검색 틀 세우기
+
+[2] Development Record
+- Error Checking for uploading writing view => Complete!
+* All blank must be filled in for the upload button to be activated, except 'description'.
+  
+- Create detail view
+* First, implement functions => modify design
+
+- Create Api.swift for the each DB nodes (e.g. post, user, explore feed..)to more flexibly access and fetch data on DB
+ref. Lecture 39 (http://zero2launch.io/courses/74464/lectures/2000707)
+
+
+[3] Note that!!
+- Thread error: I got it when I didn't allocate the detailViewController.swift class into the detailview.storyboard and use the class in the override func prepare()
+* in this case, why was it classified as Thread error, not just normal error?
+
+[4] Result
+- Created the detail view
+- Connected the detail view with the explore table view cell!
+- Need more implementation to load data to the detail view (Next time, should reference Lecture 71 from 3:30)
