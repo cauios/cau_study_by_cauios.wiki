@@ -11,7 +11,7 @@ The origin of the information:
 1. $ cd <your local repository directory> 
 2. $ git fetch upstream
 3. $ git reset --hard upstream/master
-# take care, this will delete all your changes on your forked master
+* take care, this will delete all your changes on your forked master
 4. $ git push --force
 
 
@@ -22,20 +22,20 @@ The origin of the information:
 1. $ cd <your local repository directory>
 2. $ git checkout <name of branch(or master) where you pushed the wrong implementations>
 3. $ git reflog
-# you will see a list of every thing you've done in git, across all branches!
-# each one has an index HEAD@{index}
-# find the one before you broke everything
+* you will see a list of every thing you've done in git, across all branches!
+* each one has an index HEAD@{index}
+* find the one before you broke everything
 4. q
-# type q to go out from the reflog status
+* type q to go out from the reflog status
 5. $ git reset HEAD@{index}
-# type inside{} the index number you have found the former step
+* type inside{} the index number you have found the former step
 6. go to the my origin remote repo, and then check if the commits I wanted to delete are removed from that branch
 7. $ git push --force
 8. if you don't need the branch anymore, just delete the branch from your origin remote repo
 9. $ git checkout master
 10. $ git fetch upstream
 11. $ git reset --hard upstream/master
-# take care, this will delete all your changes on your forked master
+* take care, this will delete all your changes on your forked master
 12. $ git push --force 
 
 
