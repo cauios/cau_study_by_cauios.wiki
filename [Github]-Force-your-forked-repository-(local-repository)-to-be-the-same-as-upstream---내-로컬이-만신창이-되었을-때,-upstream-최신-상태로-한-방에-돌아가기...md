@@ -1,3 +1,5 @@
+Written on 05/05/2018
+
 The origin of the information: 
 1. Force your forked repository (local repository) to be the same as upstream: https://gist.github.com/glennblock/1974465
 2. Git HowTo: revert a commit already pushed to a remote repository: http://christoph.ruegg.name/blog/git-howto-revert-a-commit-already-pushed-to-a-remote-reposit.html
