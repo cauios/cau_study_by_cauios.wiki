@@ -9,4 +9,19 @@ TextFieldEffects 라이브러리 사용하는데 있어서
 dlopen(TextFieldEffects.framework, 1): no suitable image found. Did find: TextFieldEffects.framework: required code signature missing for 'TextFieldEffects.framework' 에러 나왔을떄 대처법.
 -> swift 파일의 @IBDesignable를 지워준다. 그리고 잠시 기본 텍스트필드 클래스로 변경하고 텍스트필드의 사이즈를 캔버스와 알맞게 맞춰준다.
 
-180514(월) <채팅앱 개발>
+## 180514(월) <채팅앱 개발>
+### 1.회원가입버튼 / 취소버튼
+signUp.addTarget(self, action: #selector(signUpEvent), for: .touchUpInside)
+cancleButton.addTarget(self, action: #selector(cancleEvent), for: .touchUpInside)
+@objc func signUpEvent(){
+        Auth.auth().createUser(withEmail: email.text!, password:  password.text!){ (user,err) in
+            let uid = user?.uid
+            Database.database().reference().child("users").child(uid!).setValue(["name":self.name.text!])
+        }
+  }
+    
+@objc func cancleEvent(){
+        self.dismiss(animated: true, completion: nil)
+  }
+
+### 2. 이미지피커 추가하기
