@@ -119,3 +119,38 @@ ref. Lecture 39 (http://zero2launch.io/courses/74464/lectures/2000707)
 eligibility -> Number of Vacancies
 duration -> location
 location -> Time
+
+
+
+<Day 12>
+
+<Day 13>
+
+<Day 14>
+
+<Day 15>
+
+<Day 16> 2018.05.15
+
+1. Study 'How to fetch specific data from Firebase and display on the DetailTableCell'
+(1) Reference Lec 38 - How to display comments for ANY post
+* How to access from HomeTableViewCell to HomeViewController
+[1] Create instance variable of the cell class in the HomeTableViewCell e.g. var homeVC: HomeViewController?
+
+[2] This means, now each homecell now has property of type 'HomeViewController'
+
+[3] So, HomeViewController instance can feed itself as data to the homecell
+
+[4] This can be done by setting the homeVC property of cell to self.
+
+[5] homeVC will be used in homecell to controller the HomeViewController in the homecell. That means now we can use homeVC to perform the segue we want(in the lecture to perform the comment segue: e.g. homeVC?.performSegue(wihtIdentifier: "CommentSegue", sender: nil))
+
+* How to fetch specific comment data from FB with the postId
+
+[1] Let's say that the post instance fetched to the homecell contains the post key on the DB.
+
+[2] Then we can simply extract that property in the post, and then transmit it when 'performing the segue'. 
+
+[3] So, we need to remodel the post class, so that post class has the 'id'property. Be careful, we need to use FB post id as a 'id' not user id who set the post!
+
+[4] So we need to a property to hold the Firebase post keys in the post class.
