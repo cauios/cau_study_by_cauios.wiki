@@ -9,7 +9,9 @@ TextFieldEffects 라이브러리 사용하는데 있어서
 dlopen(TextFieldEffects.framework, 1): no suitable image found. Did find: TextFieldEffects.framework: required code signature missing for 'TextFieldEffects.framework' 에러 나왔을떄 대처법.
 -> swift 파일의 @IBDesignable를 지워준다. 그리고 잠시 기본 텍스트필드 클래스로 변경하고 텍스트필드의 사이즈를 캔버스와 알맞게 맞춰준다.
 
-## 180514(월) <채팅앱 개발>
+참고강좌 : 인프런,유데미 : Firebase 서버를 통한 IOS 앱 HowlTalk 만들기
+
+## 180515(화) <로그인 기능 설정 및 복습>
 ### 1.회원가입버튼 / 취소버튼
 addTarget은 객체를 상황에 따라 필요한 함수로 연결 시킬 수 있다.
 즉, action으로 연결되지않고 outlet으로 연결된 객체를 클릭시 함수를 실행할 수 있도록 할 수 있다. 
@@ -75,3 +77,13 @@ Config.swift를 만들고
 자신의 스토리지 추가해주면 끝
 static var STORAGE_ROOF_REF = "gs://newbrotalk.appspot.com/"
 
+## 180516(수) <채팅앱 이벤트, 디자인>
+
+## 180517(목) <채팅방 데이터 베이스 만들기>
+
+## 180518(금) <메세지, 말풍선, 키보드 만들기>
+
+## 180519(토) <대화방 리스트, 메세지 타임스탬프>
+
+다음주 목표 :  CAUStudy 프로젝트에 다시 구현해내기.
+그 다음 목표 : 푸쉬메세지, 상태메세지뷰, 메세지 읽음표시, 단체 채팅방 만들기 학습 (앱 업데이트로 구현)
