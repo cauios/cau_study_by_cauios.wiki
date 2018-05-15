@@ -11,6 +11,11 @@ dlopen(TextFieldEffects.framework, 1): no suitable image found. Did find: TextFi
 
 ## 180514(월) <채팅앱 개발>
 ### 1.회원가입버튼 / 취소버튼
+addTarget은 객체를 상황에 따라 필요한 함수로 연결 시킬 수 있다.
+즉, action으로 연결되지않고 outlet으로 연결된 객체를 클릭시 함수를 실행할 수 있도록 할 수 있다. 
+viewDidLoad()에 써준다.
+selector에 들어갈 함수는 @objc를 앞에 써줘야 하는데, 안써주더라도 fix누르면 자동으로 해준다.
+
 signUp.addTarget(self, action: #selector(signUpEvent), for: .touchUpInside)
 
 cancleButton.addTarget(self, action: #selector(cancleEvent), for: .touchUpInside)
@@ -28,7 +33,40 @@ cancleButton.addTarget(self, action: #selector(cancleEvent), for: .touchUpInside
   }
 
 ### 2. 이미지피커 추가하기
+info.plist 에 Privacy - Photo Library Additions Usage Description 항목 추가하기.(권한을 줘야한다)
+
 class SignUpViewController: UIViewController 이부분을
-class SignUpViewController: UIViewController, UINavigationControllerDelegate, UIPickerViewDelegate
+class SignUpViewController: UIViewController, UINavigationControllerDelegate, UIImagePickerControllerDelegate
 이렇게 네비와 픽커 두개 추가해준다.
 
+viewDidLoad에 다음 추가
+imageView.isUserInteractionEnabled = true
+imageView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(imagePicker)))
+
+함수 생성
+ @objc func imagePicker(){
+        let imagePicker = UIImagePickerController()
+        imagePicker.delegate = self
+        imagePicker.allowsEditing = true
+        imagePicker.sourceType = UIImagePickerControllerSourceType.photoLibrary
+        
+        self.present(imagePicker, animated: true, completion: nil)
+    } //실행시 앨범이 열린다.
+    
+    func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [String : Any]){
+        imageView.image = info[UIImagePickerControllerOriginalImage] as! UIImage
+        dismiss(animated: true, completion: nil)
+    }
+
+signUpEvent에서 storage에 이미지 넣고 ,프로필이미지까지 db에 저장하기 위해서 수정
+@objc func signUpEvent(){
+        Auth.auth().createUser(withEmail: email.text!, password:  password.text!){ (user,err) in
+            let uid = user?.uid
+            let image = UIImageJPEGRepresentation(self.imageView.image!, 0.1)
+            
+            Storage.storage().reference().child("userImages").child(uid!).putData(image!, metadata: nil, completion: {(data,err) in
+                let imageUrl = data?.downloadURL()?.absoluteString
+                Database.database().reference().child("users").child(uid!).setValue(["name":self.name.text!, "profileImageUrl":imageUrl])
+            })
+        }
+    }
