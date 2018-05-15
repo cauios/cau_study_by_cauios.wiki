@@ -70,3 +70,8 @@ signUpEvent에서 storage에 이미지 넣고 ,프로필이미지까지 db에 �
             `})`
         `}`
     `}`
+
+Config.swift를 만들고
+자신의 스토리지 추가해주면 끝
+static var STORAGE_ROOF_REF = "gs://newbrotalk.appspot.com/"
+
