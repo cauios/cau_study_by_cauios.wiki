@@ -35,38 +35,38 @@ selector에 들어갈 함수는 @objc를 앞에 써줘야 하는데, 안써주�
 ### 2. 이미지피커 추가하기
 info.plist 에 Privacy - Photo Library Additions Usage Description 항목 추가하기.(권한을 줘야한다)
 
-class SignUpViewController: UIViewController 이부분을
-class SignUpViewController: UIViewController, UINavigationControllerDelegate, UIImagePickerControllerDelegate
+`class SignUpViewController: UIViewController 이부분을`
+`class SignUpViewController: UIViewController, UINavigationControllerDelegate, UIImagePickerControllerDelegate`
 이렇게 네비와 픽커 두개 추가해준다.
 
 viewDidLoad에 다음 추가
-imageView.isUserInteractionEnabled = true
-imageView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(imagePicker)))
+`imageView.isUserInteractionEnabled = true`
+`imageView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(imagePicker)))`
 
 함수 생성
- @objc func imagePicker(){
-        let imagePicker = UIImagePickerController()
-        imagePicker.delegate = self
-        imagePicker.allowsEditing = true
-        imagePicker.sourceType = UIImagePickerControllerSourceType.photoLibrary
+` @objc func imagePicker(){`
+        `let imagePicker = UIImagePickerController()`
+        `imagePicker.delegate = self`
+        `imagePicker.allowsEditing = true`
+        `imagePicker.sourceType = UIImagePickerControllerSourceType.photoLibrary`
         
-        self.present(imagePicker, animated: true, completion: nil)
-    } //실행시 앨범이 열린다.
+        `self.present(imagePicker, animated: true, completion: nil)`
+    `} //실행시 앨범이 열린다.`
     
-    func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [String : Any]){
-        imageView.image = info[UIImagePickerControllerOriginalImage] as! UIImage
-        dismiss(animated: true, completion: nil)
-    }
+    `func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [String : Any]){`
+        `imageView.image = info[UIImagePickerControllerOriginalImage] as! UIImage`
+        `dismiss(animated: true, completion: nil)`
+    `}`
 
 signUpEvent에서 storage에 이미지 넣고 ,프로필이미지까지 db에 저장하기 위해서 수정
-@objc func signUpEvent(){
-        Auth.auth().createUser(withEmail: email.text!, password:  password.text!){ (user,err) in
-            let uid = user?.uid
-            let image = UIImageJPEGRepresentation(self.imageView.image!, 0.1)
+`@objc func signUpEvent(){`
+        `Auth.auth().createUser(withEmail: email.text!, password:  password.text!){ (user,err) in`
+            `let uid = user?.uid`
+            `let image = UIImageJPEGRepresentation(self.imageView.image!, 0.1)`
             
-            Storage.storage().reference().child("userImages").child(uid!).putData(image!, metadata: nil, completion: {(data,err) in
-                let imageUrl = data?.downloadURL()?.absoluteString
-                Database.database().reference().child("users").child(uid!).setValue(["name":self.name.text!, "profileImageUrl":imageUrl])
-            })
-        }
-    }
+            `Storage.storage().reference().child("userImages").child(uid!).putData(image!, metadata: nil, completion: {(data,err) in`
+                `let imageUrl = data?.downloadURL()?.absoluteString`
+                `Database.database().reference().child("users").child(uid!).setValue(["name":self.name.text!, "profileImageUrl":imageUrl])`
+            `})`
+        `}`
+    `}`
