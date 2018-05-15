@@ -1,4 +1,4 @@
-형재의 개발 일지
+# 형재의 개발 일지
 
 podfile만들기 위해서 프로젝트를 생성한 후 pod init 명령을 내릴때 RuntimeError - [Xcodeproj] Unknown object version. 에러가 뜬다면,
 => Sudo gem install cocoapods --pre 하면 된다.
@@ -12,7 +12,9 @@ dlopen(TextFieldEffects.framework, 1): no suitable image found. Did find: TextFi
 ## 180514(월) <채팅앱 개발>
 ### 1.회원가입버튼 / 취소버튼
 signUp.addTarget(self, action: #selector(signUpEvent), for: .touchUpInside)
+
 cancleButton.addTarget(self, action: #selector(cancleEvent), for: .touchUpInside)
+
 @objc func signUpEvent(){
         Auth.auth().createUser(withEmail: email.text!, password:  password.text!){ (user,err) in
             let uid = user?.uid
@@ -20,8 +22,13 @@ cancleButton.addTarget(self, action: #selector(cancleEvent), for: .touchUpInside
         }
   }
     
+
 @objc func cancleEvent(){
         self.dismiss(animated: true, completion: nil)
   }
 
 ### 2. 이미지피커 추가하기
+class SignUpViewController: UIViewController 이부분을
+class SignUpViewController: UIViewController, UINavigationControllerDelegate, UIPickerViewDelegate
+이렇게 네비와 픽커 두개 추가해준다.
+
