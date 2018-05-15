@@ -16,21 +16,21 @@ addTarget은 객체를 상황에 따라 필요한 함수로 연결 시킬 수 �
 viewDidLoad()에 써준다.
 selector에 들어갈 함수는 @objc를 앞에 써줘야 하는데, 안써주더라도 fix누르면 자동으로 해준다.
 
-signUp.addTarget(self, action: #selector(signUpEvent), for: .touchUpInside)
+`signUp.addTarget(self, action: #selector(signUpEvent), for: .touchUpInside)`
 
-cancleButton.addTarget(self, action: #selector(cancleEvent), for: .touchUpInside)
+`cancleButton.addTarget(self, action: #selector(cancleEvent), for: .touchUpInside)`
 
-@objc func signUpEvent(){
-        Auth.auth().createUser(withEmail: email.text!, password:  password.text!){ (user,err) in
-            let uid = user?.uid
-            Database.database().reference().child("users").child(uid!).setValue(["name":self.name.text!])
-        }
-  }
+`@objc func signUpEvent(){`
+        `Auth.auth().createUser(withEmail: email.text!, password:  password.text!){ (user,err) in`
+            `let uid = user?.uid`
+            `Database.database().reference().child("users").child(uid!).setValue(["name":self.name.text!])`
+        `}`
+  `}`
     
 
-@objc func cancleEvent(){
-        self.dismiss(animated: true, completion: nil)
-  }
+`@objc func cancleEvent(){`
+        `self.dismiss(animated: true, completion: nil)`
+  `}`
 
 ### 2. 이미지피커 추가하기
 info.plist 에 Privacy - Photo Library Additions Usage Description 항목 추가하기.(권한을 줘야한다)
