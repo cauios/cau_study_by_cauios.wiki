@@ -1,5 +1,17 @@
 # 형재의 개발 일지
 
+Key-value coding requires Objective-C. In Swift 4 you have to mark members accessible from Obj-C explicitly:
+
+@objcMembers
+class Person: NSObject {
+or
+
+class Person: NSObject {
+    @objc var name = ""
+    var age = 0
+}
+
+
 podfile만들기 위해서 프로젝트를 생성한 후 pod init 명령을 내릴때 RuntimeError - [Xcodeproj] Unknown object version. 에러가 뜬다면,
 => Sudo gem install cocoapods --pre 하면 된다.
 
@@ -103,6 +115,121 @@ Auth.auth().addStateDidChangeListener{(auth, user) in
 
 시작시 강제로그아웃 (viewDidLoad의 super.viewDidLoad() 바로 밑에 위치)
 try! Auth.auth().signOut()
+
+signUpViewController도 가입이 완료되면 dismiss되도록 수정(values도 따로 let으로 빼냈음)
+let values = ["userName":self.name.text!, "profileImageUrl":imageUrl]
+                Database.database().reference().child("users").child(uid!).setValue(values, withCompletionBlock: {(err, ref) in
+                    if(err==nil){
+                        self.cancleEvent()
+                    }
+                })
+
+
+### 2. PeopleView 만들기
+CocoaTouch - NSObject subclass로 UserModel 만들기
+//NSObject : The root class of most Objective-C class hierarchies 사용법 주의, 맨위 참고
+@objcMembers
+class UserModel: NSObject {
+    
+    var profileImageUrl : String?
+    var userName : String?
+}
+
+PeopleViewController 만들고 스토리보드의 view에 클래스 등록하기
+
+import UIKit
+import SnapKit
+import Firebase
+import FirebaseDatabase
+import FirebaseStorage
+
+class PeopleViewController: UIViewController, UITableViewDelegate, UITableViewDataSource {
+    
+    var array : [UserModel] = []
+    var tableview : UITableView!
+    //Class 'PeopleViewController' has no initializers 에러는 UITableView 에 ! 붙이면 해결된다.
+    //변수이름은 tableview, 함수이름은 tableView로 설정했다.
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        //tableview만들기
+        tableview = UITableView()
+        tableview.delegate = self
+        tableview.dataSource = self
+        tableview.register(UITableViewCell.self, forCellReuseIdentifier: "Cell")
+        view.addSubview(tableview)
+        tableview.snp.makeConstraints{ (m) in
+            m.top.equalTo(view).offset(20)
+            m.bottom.left.right.equalTo(view)
+        }
+        
+        Database.database().reference().child("users").observe(DataEventType.value, with: { (snapshot) in
+            self.array.removeAll() //중복되는 데이터 막기위해서 지우고 다시시작
+            
+            for child in snapshot.children{ //데이터 불러오는 코드
+                let fchild = child as! DataSnapshot
+                let userModel = UserModel()
+                userModel.setValuesForKeys(fchild.value as! [String : Any])
+                self.array.append(userModel) //데이터가 쌓인다
+            }
+            DispatchQueue.main.async {
+                self.tableview.reloadData()
+            }
+            //갱신되게 하는 코드
+        })
+    }
+    
+    
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        return array.count
+    }
+    
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let cell = tableview.dequeueReusableCell(withIdentifier: "Cell", for :indexPath)
+        
+        let imageview = UIImageView()
+        cell.addSubview(imageview)
+        imageview.snp.makeConstraints{ (m) in
+            m.centerY.equalTo(cell)
+            m.left.equalTo(cell)
+            m.height.width.equalTo(50)
+        }
+        URLSession.shared.dataTask(with: URL(string: array[indexPath.row].profileImageUrl!)!) {
+            (data, response, err) in
+            DispatchQueue.main.async {
+                imageview.image = UIImage(data: data!)
+                
+                imageview.layer.cornerRadius = imageview.frame.size.width/2
+                imageview.clipsToBounds = true
+                //동그랗게 사진만들기
+            }
+        }.resume() //일시중단된경우 task를 다시 시작합니다.
+        
+        let label = UILabel()
+        cell.addSubview(label)
+        label.snp.makeConstraints{ (m) in
+            m.centerY.equalTo(cell)
+            m.left.equalTo(imageview.snp.right).offset(30)
+        }
+        label.text = array[indexPath.row].userName
+        
+        return cell
+    }
+    
+    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+        return 50
+    }//테이블당 높이
+    
+   
+
+    
+    override func didReceiveMemoryWarning() {
+        super.didReceiveMemoryWarning()
+    }
+
+}
+
+
 
 ## 180517(목) <채팅방 데이터 베이스 만들기>
 
