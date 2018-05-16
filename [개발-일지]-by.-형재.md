@@ -78,6 +78,31 @@ Config.swift를 만들고
 static var STORAGE_ROOF_REF = "gs://newbrotalk.appspot.com/"
 
 ## 180516(수) <채팅앱 이벤트, 디자인>
+###1.로그인이벤트 / 로그아웃
+
+    func loginEvent(){
+        Auth.auth().signIn(withEmail: email.text!, password: password.text!){ (user, err) in
+            if(err != nil){
+                let alert = UIAlertController(title: "에러", message: err.debugDescription, preferredStyle: UIAlertControllerStyle.alert)
+                alert.addAction(UIAlertAction(title: "확인", style: UIAlertActionStyle.default, handler: nil))
+                self.present(alert, animated: true, completion: nil)
+            }
+        }
+    }
+
+viewDidload의 loginButton outlet에 addTarget하기
+loginButton.addTarget(self, action: #selector(loginEvent), for: .touchUpInside)
+
+그 밑에 리스너 추가하기
+Auth.auth().addStateDidChangeListener{(auth, user) in
+            if(user != nil){
+                let view = self.storyboard?.instantiateViewController(withIdentifier: "MainTabbarController")
+                self.present(view!, animated:true, completion: nil)
+            }
+        }
+
+시작시 강제로그아웃 (viewDidLoad의 super.viewDidLoad() 바로 밑에 위치)
+try! Auth.auth().signOut()
 
 ## 180517(목) <채팅방 데이터 베이스 만들기>
 
