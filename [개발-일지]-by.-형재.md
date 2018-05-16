@@ -78,7 +78,7 @@ Config.swift를 만들고
 static var STORAGE_ROOF_REF = "gs://newbrotalk.appspot.com/"
 
 ## 180516(수) <채팅앱 이벤트, 디자인>
-###1.로그인이벤트 / 로그아웃
+### 1.로그인이벤트 / 로그아웃
 
     func loginEvent(){
         Auth.auth().signIn(withEmail: email.text!, password: password.text!){ (user, err) in
