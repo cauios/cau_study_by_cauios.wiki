@@ -1,15 +1,19 @@
 # 형재의 개발 일지
 
+### 특이사항
 Key-value coding requires Objective-C. In Swift 4 you have to mark members accessible from Obj-C explicitly:
 
 @objcMembers
 class Person: NSObject {
+
 or
 
 class Person: NSObject {
     @objc var name = ""
     var age = 0
 }
+
+***
 
 
 podfile만들기 위해서 프로젝트를 생성한 후 pod init 명령을 내릴때 RuntimeError - [Xcodeproj] Unknown object version. 에러가 뜬다면,
