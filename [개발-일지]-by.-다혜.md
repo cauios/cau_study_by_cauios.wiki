@@ -154,3 +154,49 @@ location -> Time
 [3] So, we need to remodel the post class, so that post class has the 'id'property. Be careful, we need to use FB post id as a 'id' not user id who set the post!
 
 [4] So we need to a property to hold the Firebase post keys in the post class.
+
+<DAY17> 2018.05.20
+[iOS] 다혜작업 5/20 06:16-09:25 (우왓아까는시간호주시간으로생각해서헷갈렸어요!)
+<5/20 다혜 개발 목표>
+1.	디테일뷰에 DB 데이터 로드 완성
+
+
+<Today’s Objectives>
+Reference: Lec 38, 39, 71, 72
+-	Access DB with postId
+-	Display Data on the actual view
+-	Rearrange codes by APIs
+
+<What I have done>
+1.	Connect ExploreViewController.swift and DetailViewController.swift
+2.	Rearrange codes in DetailVeiwCell.
+
+<Parts where modification happened>
+1.	ExploreTableViewCell
+2.	DetailTableViewCell
+3.	ExploreViewController
+4.	DetailViewController
+5.	Explore.Storyboard
+<What I have learn>
+1.	Difference between observe(.childAdded, with:{}) & observeSingleEvent (ref. 35-36)
+<What to do in the next time>
+1.	observeSingleEvent를 사용해서, 피드처럼 매번 새로운 포스팅이 업데이트 되는 것이 아니라, 해당 postId 상에 올려져 있던 데이터들을 어떻게 딱 한 번만! 하나의 cell에만 끌고 올 수 있는 것인지… 공부 공부 .. 공부..!!
+2.	Lec 32-36까지의 내용을 두루두루 참고해서 개발 진행했음.
+3.	API 활용하는 방식에 대한 공부 필요!!
+
+*머지된 사항이 있습니다. Pull해서 upstream 최신버전으로 업데이트 부탁드려요
+*자신의 로컬 버전이 현재 업스트림최신과 같은 버전인지 항상 확인 및 풀 요망 ㅎㅎ
+<5/20 9:18pm 개발진행상황>
+1.	결론적으로, 아직 디테일뷰에 데이터가 디스플레이 되지는 않음
+2.	디테일뷰에 postId에 해당하는 DB 상 데이터에 access하고 해당 postId에 생성된 properties(e.g. title, category, etc..)를 load하는 것까지는 성공!
+3.	그러나, 디스플레이 하는 데서 여전히 실패…
+<5/20 9:18pm 변동이 있었던 파일들>
+1.	ExploreTableViewCell
+2.	DetailTableViewCell
+3.	ExploreViewController
+4.	DetailViewController
+5.	Explore.Storyboard
+<추가적 코멘트>
+1.	observeSingleEvent를 사용해서, 피드처럼 매번 새로운 포스팅이 업데이트 되는 것이 아니라, 해당 postId 상에 올려져 있던 데이터들을 어떻게 딱 한 번만! 하나의 cell에만 끌고 올 수 있는 것인지… 공부 공부 .. 공부..!! 필요해!!! ㅜㅜ
+2.	Lec 32-36까지의 내용을 두루두루 참고해서 개발 진행했음.
+
