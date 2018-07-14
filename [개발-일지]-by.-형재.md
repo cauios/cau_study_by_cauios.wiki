@@ -252,11 +252,22 @@ class PeopleViewController: UIViewController, UITableViewDelegate, UITableViewDa
 
 **************계획실패*******************
 
-180714 : 챗 스토리보드 추가. constrain 지정.
+# 180714 :
+챗 스토리보드 추가. constrain 지정.
 asset에 이미지 추가( slicing -> 중간 해줘야함 )
 아...ctrl 하고 땡겼는데 outlet 안되서 한참 헤맸는데, 
 custom class 등록을 안했어서 그렇다.
 
+다른사람을 누르면 -> 채팅방이 생성되고
+->채팅방이 생성되면 -> chat에 채팅방이 표시된다...
+
+그전에톡만들던것은
+FireBase상에 users, comments 가 따로 저장되는 버그.
+한글은 comment가 제대로 안들어가는 버그가 발생했다.
+
+Object-C, swift legacy 코드로 작성되어서
+버그가 많은것 같다.
+swift native로 내가 스스로 다시 다짜야할것 같다 ㅠㅠ
 
 
 
