@@ -249,3 +249,14 @@ class PeopleViewController: UIViewController, UITableViewDelegate, UITableViewDa
 
 다음주 목표 :  CAUStudy 프로젝트에 다시 구현해내기.
 그 다음 목표 : 푸쉬메세지, 상태메세지뷰, 메세지 읽음표시, 단체 채팅방 만들기 학습 (앱 업데이트로 구현)
+
+**************계획실패*******************
+
+180714 : 챗 스토리보드 추가. constrain 지정.
+asset에 이미지 추가( slicing -> 중간 해줘야함 )
+아...ctrl 하고 땡겼는데 outlet 안되서 한참 헤맸는데, 
+custom class 등록을 안했어서 그렇다.
+
+
+
+
