@@ -18,7 +18,7 @@ The origin of the information:
 
 
 
-<When you haven't pushed what you screwed up in your local repo!(local repo에서 망친 내용이 이미 origin remote repo로 push 되었을 때)>
+<When you have pushed what you screwed up in your local repo!(local repo에서 망친 내용이 이미 origin remote repo로 push 되었을 때)>
 *Note that* Use this, only when you can discard all the changes in your local working directory you have made after the latest version of the upstream. This is because the commands below will remove all new changes in your local working directory.
 
 1. $ cd <your local repository directory>
