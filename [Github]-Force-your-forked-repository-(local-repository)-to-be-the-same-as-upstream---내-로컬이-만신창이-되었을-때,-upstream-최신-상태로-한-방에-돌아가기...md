@@ -10,10 +10,10 @@ The origin of the information:
 <Case1 - When you haven't pushed what you screwed up in your local repo!(local repo에서 망친 내용 아직 origin remote repo로 push하지 않았을 때)>
 *Note that* Use this, only when you can discard all the changes in your local working directory you have made after the latest version of the upstream. This is because the commands below will remove all new changes in your local working directory.
 
-1. $ cd <your local repository directory> 
+1. $ cd 'your local repository directory'
 2. $ git fetch upstream
 3. $ git reset --hard upstream/master
-* take care, this will delete all your changes on your forked master
+* be careful, this will delete all your changes on your forked master
 4. $ git push --force
 
 
@@ -21,7 +21,7 @@ The origin of the information:
 <When you have pushed what you screwed up in your local repo!(local repo에서 망친 내용이 이미 origin remote repo로 push 되었을 때)>
 *Note that* Use this, only when you can discard all the changes in your local working directory you have made after the latest version of the upstream. This is because the commands below will remove all new changes in your local working directory.
 
-1. $ cd <your local repository directory>
+1. $ cd 'your local repository directory'
 2. $ git checkout <name of branch(or master) where you pushed the wrong implementations>
 3. $ git reflog
 * you will see a list of every thing you've done in git, across all branches!
@@ -37,7 +37,7 @@ The origin of the information:
 9. $ git checkout master
 10. $ git fetch upstream
 11. $ git reset --hard upstream/master
-* take care, this will delete all your changes on your forked master
+* be careful, this will delete all your changes on your forked master
 12. $ git push --force 
 
 
