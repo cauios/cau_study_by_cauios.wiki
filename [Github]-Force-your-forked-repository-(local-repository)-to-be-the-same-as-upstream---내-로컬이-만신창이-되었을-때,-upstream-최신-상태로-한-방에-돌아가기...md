@@ -40,7 +40,11 @@ The origin of the information:
 * be careful, this will delete all your changes on your forked master
 12. $ git push --force 
 
-
+13. $ cd 'your local repository directory'
+14. $ git fetch upstream
+15. $ git reset --hard upstream/master
+* be careful, this will delete all your changes on your forked master
+16. $ git push --force
 
 
 Additional References
