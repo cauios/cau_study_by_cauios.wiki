@@ -17,3 +17,7 @@ https://github.com/limadeveloper/iOS-CustomButton
 4. SearchBar guide for beginners
 
 https://mobcoderblog.blogspot.com/2017/06/a-beginners-guide-to-in-swift-3.html
+
+5. how to solve the most common interface problems when adapting apps ui for iphone x
+
+https://medium.com/@kahseng.lee123/how-to-solve-the-most-common-interface-problems-when-adapting-apps-ui-for-iphone-x-44c0f3c80d84
