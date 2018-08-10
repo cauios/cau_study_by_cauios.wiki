@@ -1,4 +1,4 @@
-<Prep for the presentation>
+Prep for the presentation
 
 
 
@@ -62,10 +62,10 @@ TMI (a.k.a Too Much Information) - 스터디 모집글 찾으러 들어갔는데
 
 
 
+---------------------------------------------------------------------------------------
 
 
-
-<Demo Video>
+Demo Video
 
 BGM: Charlie Puth - Empty Cups (https://www.youtube.com/watch?v=WTjddKXBNwQ)
 iPhone X 사용
