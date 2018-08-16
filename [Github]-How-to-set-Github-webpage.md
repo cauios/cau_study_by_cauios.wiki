@@ -21,7 +21,7 @@ template에 딸려 있는 index.html을 클릭하면 해당 템플릿을 브라�
 2. index.html 상의 images 수정하기.
 우선 내가 webpage에서 사용하길 원하는 images를 템플릿의 images 폴더에 업로드 해야 한다. 이때 github repository상의 images 폴더에 파일을 업로드해도 괜찮고, 또는 내 로컬의 images 폴더에 이미지를 업뎃한 후 이를 github repository로 푸쉬해도 된다. 이때 중요한 것은, 해당 이미지파일이 반드시 github repository images 폴더에 존재해야 한다는 것이다.
 
-images 폴더에 넣어준 이미지파일들을 실제로 웹페이지에 적용하기 위해선 index.html을 수정해줘야 한다. 수정 방법은 텍스트를 수정하는 방법과 같은 방식으로 시도하면 된다. 이미지들은 보통 "<img src="images/mobile5.png" alt="">" 와 같은 방식으로 들어가 있다. 즉, 모든 이미지파일 이름 앞에서는 그 이미지가 소속된 디렉토리인 "images/"라는 키워드를 앞에 붙여주고 바로 그 뒤에 이미지 파일 이름과 확장자명을 덧붙여주면 된다. 요약하자면, "images/name_of_image_file.image_type" 이런 방식으로 적으면 되는 것이다.
+images 폴더에 넣어준 이미지파일들을 실제로 웹페이지에 적용하기 위해선 index.html을 수정해줘야 한다. 수정 방법은 텍스트를 수정하는 방법과 같은 방식으로 시도하면 된다. 이미지들은 보통 img src="images/mobile5.png" alt="" 와 같은 방식으로 들어가 있다. 즉, 모든 이미지파일 이름 앞에서는 그 이미지가 소속된 디렉토리인 "images/"라는 키워드를 앞에 붙여주고 바로 그 뒤에 이미지 파일 이름과 확장자명을 덧붙여주면 된다. 요약하자면, "images/name_of_image_file.image_type" 이런 방식으로 적으면 되는 것이다.
 
 이때도 역시 template 의 본래 index.html와 images 폴더에 업로드 된 이미지들을 비교해가며 웹페이지의 어떤 자리에 어떤 이미지 파일이 들어가있는지 파악한 후 해당 index.html 에서 해당 이미지 파일이 올려져 있는 곳을 파악해 그 자리를 내가 원하는 이미지 파일로 대체하면 된다.
 
