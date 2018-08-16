@@ -4,6 +4,7 @@
 
 2. How to customize contents of Git webpage - http://jmcglone.com/guides/github-pages/
 
+----------------------------------------------------------------------------------------
 
 [How to actually edit the downloaded template]
 
@@ -25,6 +26,8 @@ images 폴더에 넣어준 이미지파일들을 실제로 웹페이지에 적�
 
 이때도 역시 template 의 본래 index.html와 images 폴더에 업로드 된 이미지들을 비교해가며 웹페이지의 어떤 자리에 어떤 이미지 파일이 들어가있는지 파악한 후 해당 index.html 에서 해당 이미지 파일이 올려져 있는 곳을 파악해 그 자리를 내가 원하는 이미지 파일로 대체하면 된다.
 
+
+----------------------------------------------------------------------------------------
 
 
 [Understanding of HTML]
