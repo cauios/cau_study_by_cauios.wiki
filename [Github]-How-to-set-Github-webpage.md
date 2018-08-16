@@ -28,4 +28,5 @@ images 폴더에 넣어준 이미지파일들을 실제로 웹페이지에 적�
 
 
 [Understanding of HTML]
+
 구글 상에 html을 이해하기 위한 설명 자료가 정말 많다. 템플릿 내용을 단순 수정하기 위해서는 아주 기초적인 html 지식만 갖고 있어도 무방하다. "https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/HTML_basics" 등 아주 다양한 컨텐츠가 있으니 구글 자료를 참고하면 좋을 것 같다.
